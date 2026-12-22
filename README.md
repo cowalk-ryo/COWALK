@@ -30,4 +30,4 @@ Google フォームを使用しています。URLを変えるときは、`forms.
 
 ## 表示が古いまま残るのを防ぐ
 
-`style.css`、`main.js`、画像を変えたときは、`index.html` と `privacy.html` の `?v=20261222c` の部分も新しい値に変えてください。
+`style.css`、`main.js`、画像を変えたときは、`index.html` と `privacy.html` の `?v=20261223a` の部分も新しい値に変えてください。

@@ -86,6 +86,7 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 
 .feature { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: center; margin-top: 88px; padding-top: 80px; border-top: 1px solid var(--color-line); }
 .feature-copy p { margin-top: 20px; }
+.feature-copy .feature-lead { margin-top: 12px; font-family: var(--font-heading); font-weight: 500; font-size: 19px; line-height: 1.7; color: var(--color-brand); word-break: keep-all; overflow-wrap: anywhere; }
 .feature-notes { grid-column: 1 / -1; }
 .feature-notes p + p { margin-top: 8px; }
 .map { display: grid; grid-template: "t t t" auto "l f r" 420px "b b b" auto / 100px 1fr 100px; gap: 8px; align-items: center; }
