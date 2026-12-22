@@ -71,31 +71,20 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 .theme-list h3 { display: flex; flex-wrap: wrap; align-items: center; min-height: 3.2em; margin-top: 14px; font-size: 17px; letter-spacing: .02em; }
 .theme-list p { margin-top: 8px; font-size: 14px; line-height: 1.8; }
 
-/* 3. 葛藤 */
-.conflict { position: relative; overflow: hidden; background: var(--color-ocean); color: var(--color-base); padding-block: 136px; }
-.conflict .inner { position: relative; z-index: 1; display: grid; grid-template-columns: 6fr 5fr; gap: 72px; }
-.conflict h2 { font-size: 40px; line-height: 1.75; }
-.conflict-body { display: grid; gap: 28px; }
-.conflict-key { padding-block: 6px; font-family: var(--font-heading); font-weight: 500; font-size: 22px; line-height: 1.9; }
-.conflict-arc { position: absolute; left: -4%; bottom: -2px; width: 58%; fill: none; stroke: var(--color-base); stroke-width: 20; stroke-linecap: round; opacity: .07; }
-
-/* 4. ABOUT */
-.about { padding-bottom: var(--section-space); }
+/* 3. ABOUT */
+.about { padding-bottom: var(--section-space); border-top: 1px solid var(--color-line); }
 .about-top { position: relative; overflow: hidden; }
 .about-photo { position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; object-position: 100% 90%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 48%); mask-image: linear-gradient(90deg, transparent, #000 48%); }
 .about-copy { position: relative; width: 46%; padding-block: var(--section-space) 128px; }
 .about-copy p { margin-top: 24px; }
 .values { position: relative; display: grid; grid-template-columns: 250px 1fr; gap: 40px; margin-top: -56px; padding: 44px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-card); }
-.values h3, .approach h3, .difference h3 { font-family: var(--font-heading); font-size: 25px; }
+.values h3, .feature h3 { font-family: var(--font-heading); font-size: 25px; }
 .values ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .values h4 { font-size: 18px; color: var(--color-brand); }
 .values li p { margin-top: 8px; font-size: 15px; line-height: 1.8; }
-.approach { display: grid; grid-template-columns: 250px 1fr; gap: 40px; margin-top: 80px; padding-inline: 44px; }
-.approach p + p { margin-top: 14px; }
 
-.difference { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: center; margin-top: 88px; padding-top: 80px; border-top: 1px solid var(--color-line); }
-.difference-copy p { margin-top: 20px; }
-.difference-copy .note + .note { margin-top: 8px; }
+.feature { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: center; margin-top: 88px; padding-top: 80px; border-top: 1px solid var(--color-line); }
+.feature-copy p { margin-top: 20px; }
 .map { display: grid; grid-template: "t t t" auto "l f r" 420px "b b b" auto / 100px 1fr 100px; gap: 8px; align-items: center; }
 .axis { line-height: 1.6; text-align: center; }
 .axis b { display: block; font-size: 15px; letter-spacing: 0; white-space: nowrap; }
@@ -141,9 +130,8 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
   .theme-list li { grid-column: span 2; }
   .theme-list li:nth-child(n+4) { grid-column: span 3; }
   .theme-list h3 { min-height: 0; }
-  .values, .approach { grid-template-columns: 1fr; gap: 24px; }
-  .approach { padding-inline: 0; }
-  .difference { grid-template-columns: 1fr; }
+  .values { grid-template-columns: 1fr; gap: 24px; }
+  .feature { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -153,7 +141,6 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
   .hero-copy { padding-block: 52px 40px; }
   .hero-photo { position: static; height: auto; aspect-ratio: 16 / 9; }
   .themes-head { grid-template-columns: 1fr; gap: 20px; }
-  .conflict .inner { grid-template-columns: 1fr; gap: 36px; }
   .about-photo { position: static; width: 100%; height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: none; mask-image: none; }
   .about-copy { width: auto; padding-block: 56px 48px; }
   .values { margin-top: 0; }
@@ -172,15 +159,10 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
   .theme-list svg { width: 40px; height: 40px; }
   .theme-list h3 { margin-top: 0; }
   .theme-list p { margin-top: 2px; font-size: 15px; }
-  .conflict { padding-block: 88px 150px; }
-  .conflict h2 { font-size: 28px; }
-  .conflict-key { font-size: 19px; }
-  .conflict-arc { left: 6%; width: 110%; }
   .values { padding: 28px 22px; }
-  .values h3, .approach h3, .difference h3 { font-size: 22px; }
+  .values h3, .feature h3 { font-size: 22px; }
   .values ul { grid-template-columns: 1fr; gap: 22px; }
-  .approach { margin-top: 56px; }
-  .difference { margin-top: 56px; padding-top: 56px; }
+  .feature { margin-top: 56px; padding-top: 56px; }
   .map { grid-template: "t" auto "f" 330px "b" auto / 1fr; gap: 8px; margin-top: 12px; }
   .axis-left, .axis-right { grid-area: f; z-index: 2; align-self: start; margin-top: 118px; }
   .axis-left { justify-self: start; width: 3.6em; text-align: left; } .axis-right { justify-self: end; margin-top: 140px; }
