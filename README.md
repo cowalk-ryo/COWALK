@@ -27,3 +27,7 @@ Google フォームを使用しています。URLを変えるときは、`forms.
 
 - 申し込み: https://forms.gle/eUHg9wujpLWYsKAs9
 - お問い合わせ: https://forms.gle/hUKG42wgo8MBAnYDA
+
+## 表示が古いまま残るのを防ぐ
+
+`style.css`、`main.js`、画像を変えたときは、`index.html` と `privacy.html` の `?v=20261222b` の部分も新しい値に変えてください。
