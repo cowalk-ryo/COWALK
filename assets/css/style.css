@@ -65,11 +65,11 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 
 /* 2. テーマ */
 .themes-head { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: end; }
-.theme-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 56px; }
-.theme-list li { padding: 30px 18px 28px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-card); }
+.theme-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+.theme-list li { padding: 32px 24px 30px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-card); }
 .theme-list svg { width: 44px; height: 44px; fill: none; stroke: var(--color-brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.theme-list h3 { display: flex; flex-wrap: wrap; align-items: center; min-height: 3.2em; margin-top: 14px; font-size: 17px; letter-spacing: .02em; }
-.theme-list p { margin-top: 8px; font-size: 14px; line-height: 1.8; }
+.theme-list h3 { display: flex; flex-wrap: wrap; align-items: center; margin-top: 16px; font-size: 18px; letter-spacing: .02em; }
+.theme-list p { margin-top: 8px; font-size: 15px; line-height: 1.8; }
 
 /* 3. ABOUT */
 .about { padding-bottom: var(--section-space); border-top: 1px solid var(--color-line); }
@@ -126,10 +126,7 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
   .nav ul { flex-direction: column; align-items: stretch; gap: 0; }
   .nav li a { display: block; padding: 12px 0; border-top: 1px solid var(--color-line); font-size: 16px; }
   .nav .button { padding-block: 14px; font-size: 16px; text-align: center; }
-  .theme-list { grid-template-columns: repeat(6, 1fr); }
-  .theme-list li { grid-column: span 2; }
-  .theme-list li:nth-child(n+4) { grid-column: span 3; }
-  .theme-list h3 { min-height: 0; }
+  .theme-list { grid-template-columns: repeat(2, 1fr); }
   .values { grid-template-columns: 1fr; gap: 24px; }
   .feature { grid-template-columns: 1fr; }
 }
