@@ -107,9 +107,92 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 .area-counseling { left: 1%; top: 43%; width: 47%; height: 44%; background: rgb(38 61 74 / .2); padding-top: 62px; }
 .map-list { display: none; }
 
-/* 実装前のセクション */
-.todo { padding-block: 40px; border-top: 1px dashed var(--color-line); opacity: .65; }
-.todo h2 { font-size: 24px; }
+/* 4. セッションの流れ */
+.lead { max-width: 44em; margin-top: 20px; }
+ol { margin: 0; padding: 0; list-style: none; }
+.session { background: var(--color-card); border-top: 1px solid var(--color-line); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; counter-reset: step; }
+.steps li { position: relative; padding: 36px 16px 0 0; counter-increment: step; }
+.steps li::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 1px; background: var(--color-accent); }
+.steps li::after { content: counter(step); position: absolute; top: -8px; left: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-brand); color: var(--color-white); font: 500 15px/1 "DM Sans", sans-serif; }
+.steps li:last-child { padding-right: 0; }
+.steps li:last-child::before { display: none; }
+.steps h3 { font-size: 17px; letter-spacing: .02em; }
+.steps p { margin-top: 6px; font-size: 15px; line-height: 1.8; }
+.session-photo { width: 100%; margin-top: 64px; aspect-ratio: 1120 / 380; object-fit: cover; border-radius: 6px; }
+.session-message { margin-top: 36px; font-family: var(--font-heading); font-weight: 500; font-size: 20px; line-height: 1.9; text-align: center; }
+.start { margin-top: 96px; padding-top: 56px; border-top: 1px solid var(--color-line); display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
+.start h3, .profile h3, .after h3 { font-family: var(--font-heading); font-size: 25px; }
+.start ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: start; }
+.start li { counter-increment: start; }
+.start h4 { font-size: 16px; }
+.start h4::before { content: counter(start) "."; margin-right: .5em; color: var(--color-brand); font-family: "DM Sans", sans-serif; }
+.start li p { margin-top: 6px; font-size: 14px; line-height: 1.8; }
+
+/* 5. 伴走する人 */
+.profile { padding-bottom: 0; }
+.profile-grid { display: grid; grid-template-columns: 400px 1fr; gap: 72px; align-items: start; }
+.profile-photo { border-radius: 6px; }
+.profile-name { margin: 20px 0 14px; font-family: var(--font-heading); font-weight: 500; font-size: 22px; letter-spacing: .1em; }
+.profile-grid h3 { margin-top: 40px; font-size: 20px; }
+.career { margin-top: 18px; }
+.career li { position: relative; padding: 0 0 22px 28px; }
+.career li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--color-brand); }
+.career li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 1.3em; bottom: -.3em; width: 1px; background: var(--color-accent); }
+.career li:last-child { padding-bottom: 0; }
+.career h4 { font-size: 16px; }
+.career p { margin-top: 2px; font-size: 15px; line-height: 1.8; }
+.thought { margin-top: var(--section-space); padding-block: 104px 24vw; background: linear-gradient(180deg, var(--color-base) calc(100% - 50vw), rgb(243 238 228 / 0) calc(100% - 22vw)), url("../img/sea-evening.webp") 50% 100% / 100% auto no-repeat; border-top: 1px solid var(--color-line); }
+.thought .inner { display: grid; grid-template-columns: 280px 1fr; gap: 40px; }
+.thought h3 { font-size: 28px; }
+.thought-body { max-width: 42em; }
+.thought-body p + p { margin-top: 20px; }
+
+/* 6. 料金 */
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 56px; align-items: start; }
+.price-list { border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-card); overflow: hidden; }
+.price-list div { padding: 30px 32px; }
+.price-list div + div { border-top: 1px solid var(--color-line); }
+.price-list dt { font-weight: 500; font-size: 18px; line-height: 1.6; }
+.price-list dt span { display: inline-block; margin-left: 1em; font-weight: 400; font-size: 14px; }
+.price-list dd { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; line-height: 1.5; }
+.price-list dd b { font-family: var(--font-heading); font-size: 34px; color: var(--color-brand); letter-spacing: .02em; }
+.price-list small { font-size: 14px; word-break: keep-all; overflow-wrap: anywhere; }
+.after dl { margin-top: 24px; }
+.after dl div { padding: 16px 0; border-top: 1px solid var(--color-line); }
+.after dl div:last-child { border-bottom: 1px solid var(--color-line); }
+.after dt { font-weight: 500; }
+.after dd { font-size: 15px; line-height: 1.8; }
+.after > p { margin-top: 20px; }
+
+/* 7. よくある質問 */
+.faq { background: var(--color-card); border-top: 1px solid var(--color-line); }
+.faq .inner { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+.faq details { border-bottom: 1px solid var(--color-line); }
+.faq details:first-child { border-top: 1px solid var(--color-line); }
+.faq summary { position: relative; padding: 20px 48px 20px 0; font-weight: 500; line-height: 1.7; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 12px; top: 50%; width: 9px; height: 9px; margin-top: -8px; border: solid var(--color-brand); border-width: 0 1.5px 1.5px 0; rotate: 45deg; transition: rotate .2s; }
+.faq details[open] summary::after { rotate: 225deg; margin-top: -3px; }
+.faq summary:hover { color: var(--color-brand); }
+.faq details p { padding: 0 48px 24px 0; }
+
+/* 8. お申し込み */
+.apply { position: relative; overflow: hidden; padding-block: 128px 136px; background: var(--color-ocean); color: var(--color-base); text-align: center; }
+.apply .inner { position: relative; z-index: 1; }
+.apply h2 + p { margin-top: 18px; }
+.apply p { text-wrap: balance; }
+.button-light { margin-top: 36px; background: var(--color-base); color: var(--color-ocean); }
+.button-light:hover { background: var(--color-white); }
+.apply-ask { margin-top: 28px; font-size: 14px; }
+.apply-arc { position: absolute; left: 50%; bottom: -2px; width: 900px; translate: -50%; fill: none; stroke: var(--color-base); stroke-width: 20; stroke-linecap: round; opacity: .06; }
+
+/* 規約などの文書ページ */
+.legal { max-width: 760px; padding-block: 72px 96px; }
+.legal h2 { margin-top: 48px; font-size: 21px; }
+.legal p, .legal ul { margin-top: 12px; }
+.legal ul { padding-left: 1.4em; list-style: disc; }
+.legal .back { margin-top: 56px; }
 
 /* フッター */
 .footer { padding-block: 40px; border-top: 1px solid var(--color-line); }
@@ -129,6 +212,10 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
   .theme-list { grid-template-columns: repeat(2, 1fr); }
   .values { grid-template-columns: 1fr; gap: 24px; }
   .feature { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 40px 0; }
+  .start, .thought .inner, .faq .inner, .price-grid { grid-template-columns: 1fr; gap: 28px; }
+  .price-grid { gap: 48px; }
+  .profile-grid { grid-template-columns: 300px 1fr; gap: 40px; }
 }
 
 @media (max-width: 900px) {
@@ -145,6 +232,23 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 
 @media (max-width: 720px) {
   :root { --section-space: 72px; --header-height: 72px; }
+  .steps { grid-template-columns: 1fr; gap: 0; margin-top: 40px; }
+  .steps li, .steps li:last-child { padding: 0 0 30px 52px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before { top: 0; bottom: 0; left: 15px; right: auto; width: 1px; height: auto; }
+  .steps li::after { top: -2px; }
+  .session-photo { margin-top: 48px; aspect-ratio: 16 / 9; }
+  .session-message { font-size: 17px; text-align: left; }
+  .start { margin-top: 64px; padding-top: 48px; }
+  .start ol { grid-template-columns: 1fr; gap: 22px; }
+  .start h3, .thought h3, .after h3 { font-size: 22px; }
+  .profile-grid { grid-template-columns: 1fr; gap: 36px; }
+  .thought { padding-block: 72px 200px; background-size: auto, auto 420px; background-position: 0 0, 80% 100%; background-image: linear-gradient(180deg, var(--color-base) calc(100% - 400px), rgb(243 238 228 / 0) calc(100% - 120px)), url("../img/sea-evening.webp"); }
+  .price-list div { padding: 24px 22px; }
+  .faq summary, .faq details p { padding-right: 36px; }
+  .apply { padding-block: 88px 104px; }
+  .apply .button { display: block; }
+  .apply-arc { width: 560px; }
   h2 { font-size: 27px; }
   .logo img { width: 86px; }
   .hero h1 { font-size: clamp(32px, 9.2vw, 36px); line-height: 1.5; }

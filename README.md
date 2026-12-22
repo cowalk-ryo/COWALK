@@ -1,24 +1,29 @@
 # COWALK
 
-葛藤と向き合い、人生を動かす — 対人支援・キャリアコーチング
+葛藤と向き合い、自分らしい生き方を探求する対人支援サービス「COWALK」のサイトです。
+GitHub Pages（main ブランチの直下）で公開しています。ビルドは不要です。
 
-## サイト
-
-GitHub Pages で公開しています。
+- 公開URL: https://cowalk-ryo.github.io/COWALK/
+- 構成と文章のマスター: Notion「サービスサイトのラフ案作成」
+- デザインの基準: Notion「デザインコンセプト」
 
 ## 構成
 
 ```
-.
-├── index.html    # サイト本体（1ファイル完結）
-├── profile.jpg   # プロフィール写真
-└── README.md
+index.html              サイト本体
+privacy.html            プライバシーポリシー
+assets/css/style.css    デザイン（色・書体・余白は冒頭の変数で管理）
+assets/js/main.js       スマートフォン用メニュー
+assets/img/             写真・ロゴ・共有時の画像
 ```
 
 ## 更新方法
 
-`index.html` を編集して main ブランチに push すると、1〜2分で反映されます。
+main に反映すると、1〜2分ほどで公開サイトに反映されます。
 
-## 申し込みフォーム
+## フォーム
 
-Google Forms を使用。リンクは `index.html` 内の `forms.gle` を検索して差し替えてください。
+Google フォームを使用しています。URLを変えるときは、`forms.gle` を検索して差し替えてください。
+
+- 申し込み: https://forms.gle/eUHg9wujpLWYsKAs9
+- お問い合わせ: https://forms.gle/hUKG42wgo8MBAnYDA
