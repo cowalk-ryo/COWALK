@@ -54,14 +54,12 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 .menu-button { display: none; }
 
 /* 1. ファーストビュー */
-.hero { position: relative; display: grid; align-items: center; min-height: clamp(560px, 44vw, 860px); overflow: hidden; }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 60%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(243 238 228 / .86) 0%, rgb(243 238 228 / .6) 34%, rgb(243 238 228 / 0) 56%); }
-.hero-copy { position: relative; z-index: 1; width: min(100% - 48px, 1280px); margin-inline: auto; padding-block: 64px; }
-.hero h1 { font-size: clamp(40px, 4vw, 52px); letter-spacing: .06em; }
-.hero-sub { margin-top: 20px; font-size: 18px; line-height: 2; }
-.hero .button { margin-top: 36px; }
-.hero .note { margin-top: 12px; }
+.hero { padding-block: 152px 144px; border-bottom: 1px solid var(--color-line); text-align: center; }
+.hero-copy { width: min(100% - 48px, var(--content-width)); margin-inline: auto; }
+.hero h1 { font-size: 52px; letter-spacing: .08em; }
+.hero-sub { margin-top: 28px; font-size: 18px; line-height: 2.1; }
+.hero .button { margin-top: 48px; }
+.hero .note { margin-top: 14px; }
 
 /* 2. テーマ */
 .themes-head { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: end; }
@@ -122,8 +120,7 @@ ol { margin: 0; padding: 0; list-style: none; }
 .steps li:last-child::before { display: none; }
 .steps h3 { font-size: 17px; letter-spacing: .02em; }
 .steps p { margin-top: 6px; font-size: 15px; line-height: 1.8; }
-.session-photo { width: 100%; margin-top: 64px; aspect-ratio: 1120 / 380; object-fit: cover; border-radius: 6px; }
-.session-message { margin-top: 36px; font-family: var(--font-heading); font-weight: 500; font-size: 20px; line-height: 1.9; text-align: center; }
+.session-message { margin-top: 80px; font-family: var(--font-heading); font-weight: 500; font-size: 20px; line-height: 1.9; text-align: center; }
 .start { margin-top: 96px; padding-top: 56px; border-top: 1px solid var(--color-line); display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
 .start h3, .profile h3, .after h3 { font-family: var(--font-heading); font-size: 25px; }
 .start ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: start; }
@@ -226,10 +223,8 @@ ol { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 900px) {
   h2 { font-size: 30px; }
-  .hero { display: block; min-height: 0; }
-  .hero::after { display: none; }
-  .hero-copy { padding-block: 52px 40px; }
-  .hero-photo { position: static; height: auto; aspect-ratio: 16 / 9; }
+  .hero { padding-block: 112px 104px; }
+  .hero h1 { font-size: 44px; }
   .themes-head { grid-template-columns: 1fr; gap: 20px; }
   .about-photo { position: static; width: 100%; height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: none; mask-image: none; }
   .about-copy { width: auto; padding-block: 56px 48px; }
@@ -243,8 +238,7 @@ ol { margin: 0; padding: 0; list-style: none; }
   .steps li:last-child { padding-bottom: 0; }
   .steps li::before { top: 0; bottom: 0; left: 15px; right: auto; width: 1px; height: auto; }
   .steps li::after { top: -2px; }
-  .session-photo { margin-top: 48px; aspect-ratio: 16 / 9; }
-  .session-message { font-size: 17px; text-align: left; }
+  .session-message { margin-top: 48px; font-size: 17px; text-align: left; }
   .session-message span { display: block; margin-top: 10px; }
   .start { margin-top: 64px; padding-top: 48px; }
   .start ol { grid-template-columns: 1fr; gap: 22px; }
@@ -264,9 +258,10 @@ ol { margin: 0; padding: 0; list-style: none; }
   .apply-arc { width: 560px; }
   h2 { font-size: 27px; }
   .logo img { width: 86px; }
-  .hero h1 { font-size: clamp(32px, 9.2vw, 36px); line-height: 1.5; }
-  .hero-sub { font-size: 16px; }
-  .hero .button { display: block; text-align: center; margin-top: 28px; }
+  .hero { padding-block: 88px 80px; }
+  .hero h1 { font-size: clamp(32px, 9.2vw, 36px); line-height: 1.6; }
+  .hero-sub { margin-top: 24px; font-size: 16px; }
+  .hero .button { display: block; margin-top: 44px; }
   .theme-list { display: block; margin-top: 32px; border-block: 1px solid var(--color-line); }
   .theme-list li { display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: start; padding: 20px 0; border: 0; border-radius: 0; background: none; }
   .theme-list li + li { border-top: 1px solid var(--color-line); }
@@ -299,15 +294,7 @@ ol { margin: 0; padding: 0; list-style: none; }
   .footer li a { display: block; padding: 10px 4px; }
 }
 
-/* スマートフォン：空の余白にコピーを置き、写真と一続きに見せる */
 @media (max-width: 600px) {
-  .hero { display: flex; align-items: stretch; height: calc(100svh - var(--header-height)); min-height: 600px; max-height: 740px; }
-  .hero-copy { display: flex; flex-direction: column; padding-block: 36px 20px; }
-  .hero-photo { position: absolute; top: auto; bottom: 0; height: auto; aspect-ratio: 732 / 924; object-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%); mask-image: linear-gradient(180deg, transparent, #000 26%); }
-  .hero::after { display: block; background: linear-gradient(0deg, rgb(243 238 228 / .96) 0, rgb(243 238 228 / .9) 60px, rgb(243 238 228 / 0) 190px); }
-  .hero-sub { margin-top: 10px; font-size: 15.5px; line-height: 1.9; letter-spacing: .01em; }
-  .hero .button { margin-top: auto; }
-  .hero .note { margin-top: 10px; font-size: 12px; text-align: center; }
   .about-photo { aspect-ratio: 5 / 4; object-position: 75% 100%; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent); mask-image: linear-gradient(180deg, #000 62%, transparent); }
   .about-copy { padding-top: 12px; }
 }
