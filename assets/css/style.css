@@ -65,6 +65,7 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 
 /* 2. テーマ */
 .themes-head { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: end; }
+.themes-intro p + p { margin-top: 12px; }
 .theme-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
 .theme-list li { padding: 32px 24px 30px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-card); }
 .theme-list svg { width: 44px; height: 44px; fill: none; stroke: var(--color-brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -77,14 +78,16 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 .about-photo { position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; object-position: 100% 90%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 48%); mask-image: linear-gradient(90deg, transparent, #000 48%); }
 .about-copy { position: relative; width: 46%; padding-block: var(--section-space) 128px; }
 .about-copy p { margin-top: 24px; }
-.values { position: relative; display: grid; grid-template-columns: 250px 1fr; gap: 40px; margin-top: -56px; padding: 44px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-card); }
+.values { position: relative; display: grid; grid-template-columns: 228px 1fr; gap: 40px; margin-top: -56px; padding: 44px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-card); }
 .values h3, .feature h3 { font-family: var(--font-heading); font-size: 25px; }
-.values ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.values ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .values h4 { font-size: 18px; color: var(--color-brand); }
 .values li p { margin-top: 8px; font-size: 15px; line-height: 1.8; }
 
 .feature { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: center; margin-top: 88px; padding-top: 80px; border-top: 1px solid var(--color-line); }
 .feature-copy p { margin-top: 20px; }
+.feature-notes { grid-column: 1 / -1; }
+.feature-notes p + p { margin-top: 8px; }
 .map { display: grid; grid-template: "t t t" auto "l f r" 420px "b b b" auto / 100px 1fr 100px; gap: 8px; align-items: center; }
 .axis { line-height: 1.6; text-align: center; }
 .axis b { display: block; font-size: 15px; letter-spacing: 0; white-space: nowrap; }
@@ -241,6 +244,7 @@ ol { margin: 0; padding: 0; list-style: none; }
   .steps li::after { top: -2px; }
   .session-photo { margin-top: 48px; aspect-ratio: 16 / 9; }
   .session-message { font-size: 17px; text-align: left; }
+  .session-message span { display: block; margin-top: 10px; }
   .start { margin-top: 64px; padding-top: 48px; }
   .start ol { grid-template-columns: 1fr; gap: 22px; }
   .start h3, .thought h3, .after h3 { font-size: 22px; }
