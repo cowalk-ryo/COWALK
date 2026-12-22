@@ -143,8 +143,8 @@ ol { margin: 0; padding: 0; list-style: none; }
 .career h4 { font-size: 16px; }
 .career p { margin-top: 2px; font-size: 15px; line-height: 1.8; }
 .thought { margin-top: var(--section-space); padding-block: 104px 24vw; background: linear-gradient(180deg, var(--color-base) calc(100% - 50vw), rgb(243 238 228 / 0) calc(100% - 22vw)), url("../img/sea-evening.webp") 50% 100% / 100% auto no-repeat; border-top: 1px solid var(--color-line); }
-.thought .inner { display: grid; grid-template-columns: 280px 1fr; gap: 40px; }
-.thought h3 { font-size: 28px; }
+.thought .inner { display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
+.thought h3 { font-size: 26px; white-space: nowrap; }
 .thought-body { max-width: 42em; }
 .thought-body p + p { margin-top: 20px; }
 
@@ -157,13 +157,13 @@ ol { margin: 0; padding: 0; list-style: none; }
 .price-list dt span { display: inline-block; margin-left: 1em; font-weight: 400; font-size: 14px; }
 .price-list dd { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; line-height: 1.5; }
 .price-list dd b { font-family: var(--font-heading); font-size: 34px; color: var(--color-brand); letter-spacing: .02em; }
+.price-list .button { margin-top: 12px; font-family: var(--font-body); }
 .price-list small { font-size: 14px; word-break: keep-all; overflow-wrap: anywhere; }
 .after dl { margin-top: 24px; }
 .after dl div { padding: 16px 0; border-top: 1px solid var(--color-line); }
 .after dl div:last-child { border-bottom: 1px solid var(--color-line); }
 .after dt { font-weight: 500; }
 .after dd { font-size: 15px; line-height: 1.8; }
-.after > p { margin-top: 20px; }
 
 /* 7. よくある質問 */
 .faq { background: var(--color-card); border-top: 1px solid var(--color-line); }
@@ -248,6 +248,7 @@ ol { margin: 0; padding: 0; list-style: none; }
   .faq summary, .faq details p { padding-right: 36px; }
   .apply { padding-block: 88px 104px; }
   .apply .button { display: block; }
+  .price-list .button { width: 100%; padding-inline: 12px; text-align: center; }
   .apply-arc { width: 560px; }
   h2 { font-size: 27px; }
   .logo img { width: 86px; }
