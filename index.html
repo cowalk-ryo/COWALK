@@ -2,969 +2,175 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COWALK — 葛藤と向き合い、人生を動かす</title>
-<meta name="description" content="COWALK（コーウォーク）は、葛藤と向き合い、本当の自分の理想を見出すための対人支援・キャリアコーチングです。3,000名以上の支援経験をもとに、一人ひとりに伴走します。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M%2078.19%2030.99%20A%2034.00%2034.00%200%201%200%2078.19%2069.01%22%20fill%3D%22none%22%20stroke%3D%22%231a1814%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M%2076.41%2038.26%20A%2021.00%2021.00%200%201%200%2076.41%2061.74%22%20fill%3D%22none%22%20stroke%3D%22%238b6f47%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COWALK｜自分は、どう生きたいか。</title>
+<meta name="description" content="COWALK（コーウォーク）は、葛藤と向き合い、自分らしい生き方を探求する対人支援サービスです。これまでの歩みと今の葛藤に向き合い、その人らしい意思決定に伴走します。">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --ink: #1a1814;
-    --ink-mid: #4a4540;
-    --ink-light: #8a8480;
-    --paper: #f5f2ed;
-    --paper-warm: #ede9e2;
-    --accent: #8b6f47;
-    --accent-light: #c4a882;
-    --border: rgba(26,24,20,0.12);
-    --serif: 'Cormorant Garamond', Georgia, serif;
-    --sans: 'Noto Sans JP', sans-serif;
-  }
-
-  html { font-size: 16px; scroll-behavior: smooth; }
-
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-weight: 300;
-    line-height: 1.8;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 4rem;
-    background: rgba(245,242,237,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-family: var(--serif);
-    font-size: 1.4rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .nav-logo-mark {
-    width: 1.6rem;
-    height: 1.6rem;
-    flex-shrink: 0;
-  }
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-  .nav-links a {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--ink-mid);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--ink); }
-
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: flex-end;
-    padding: 0 4rem 6rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(196,168,130,0.12) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(139,111,71,0.08) 0%, transparent 50%);
-  }
-  .hero-line-deco {
-    position: absolute;
-    top: 15%;
-    right: 8%;
-    width: 1px;
-    height: 40%;
-    background: linear-gradient(to bottom, transparent, var(--accent-light), transparent);
-    opacity: 0.4;
-  }
-  .hero-content { position: relative; max-width: 780px; }
-  .hero-eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    display: block;
-    width: 2rem;
-    height: 1px;
-    background: var(--accent);
-  }
-  .hero-title {
-    font-family: var(--serif);
-    font-size: clamp(3rem, 6vw, 5.5rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    margin-bottom: 2.5rem;
-    color: var(--ink);
-  }
-  .hero-title em { font-style: italic; color: var(--accent); }
-  .hero-sub {
-    font-size: 1rem;
-    color: var(--ink-mid);
-    line-height: 2;
-    max-width: 440px;
-    margin-bottom: 3rem;
-    font-weight: 300;
-  }
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 2.5rem;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-decoration: none;
-    transition: background 0.3s, transform 0.2s;
-  }
-  .hero-cta:hover { background: var(--ink-mid); transform: translateY(-1px); }
-  .hero-cta-arrow { font-size: 1rem; transition: transform 0.2s; }
-  .hero-cta:hover .hero-cta-arrow { transform: translateX(4px); }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 2.5rem;
-    right: 4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    color: var(--ink-light);
-    text-transform: uppercase;
-  }
-  .scroll-line {
-    width: 1px;
-    height: 3rem;
-    background: linear-gradient(to bottom, var(--ink-light), transparent);
-    animation: scrollDown 1.8s ease-in-out infinite;
-  }
-  @keyframes scrollDown {
-    0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
-    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
-    100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
-  }
-
-  section {
-    padding: 7rem 4rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-  .section-inner { max-width: 680px; }
-  .section-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .section-label::before {
-    content: '';
-    display: block;
-    width: 1.5rem;
-    height: 1px;
-    background: var(--accent);
-  }
-  h2 {
-    font-family: var(--serif);
-    font-size: clamp(1.8rem, 3vw, 2.8rem);
-    font-weight: 500;
-    line-height: 1.3;
-    margin-bottom: 2rem;
-    letter-spacing: -0.01em;
-  }
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0 4rem;
-  }
-
-  .who-section { padding-bottom: 4rem; }
-  .who-lead {
-    font-size: 1.05rem;
-    color: var(--ink-mid);
-    line-height: 2;
-    margin-bottom: 2.5rem;
-  }
-  .who-quote {
-    border-left: 2px solid var(--accent);
-    padding: 1.5rem 2rem;
-    margin: 2.5rem 0;
-    background: rgba(139,111,71,0.04);
-  }
-  .who-quote p {
-    font-family: var(--serif);
-    font-size: 1.3rem;
-    font-weight: 500;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-  .persona-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    margin-top: 3rem;
-    border: 1px solid var(--border);
-  }
-  .persona-card {
-    background: var(--paper);
-    padding: 2rem 1.75rem;
-    transition: background 0.2s;
-  }
-  .persona-card:hover { background: var(--paper-warm); }
-  .persona-num {
-    font-family: var(--serif);
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    color: var(--accent-light);
-    margin-bottom: 1rem;
-    display: block;
-  }
-  .persona-text {
-    font-size: 0.88rem;
-    color: var(--ink-mid);
-    line-height: 1.8;
-  }
-
-  .how-section { padding-top: 7rem; }
-  .step-list { margin-top: 3rem; }
-  .step {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 0;
-    padding: 2.5rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .step:first-child { border-top: 1px solid var(--border); }
-  .step-num {
-    font-family: var(--serif);
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    color: var(--accent-light);
-    padding-top: 0.2rem;
-  }
-  .step-body h4 {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    font-weight: 500;
-    margin-bottom: 0.6rem;
-    color: var(--ink);
-  }
-  .step-body p {
-    font-size: 0.88rem;
-    color: var(--ink-mid);
-    line-height: 1.9;
-  }
-
-  .diff-section { background: var(--paper-warm); padding: 7rem 4rem; max-width: 100%; }
-  .diff-inner { max-width: 740px; margin: 0 auto; }
-
-  .diff-body {
-    font-size: 1rem;
-    color: var(--ink-mid);
-    line-height: 2.1;
-    margin-bottom: 1.5rem;
-  }
-  .diff-body strong { color: var(--ink); font-weight: 400; }
-
-  .diff-compare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin: 3rem 0;
-  }
-  .diff-compare-col {
-    background: var(--paper);
-    padding: 2.25rem 2rem;
-  }
-  .diff-compare-col.is-this {
-    background: rgba(139,111,71,0.13);
-    border-left: 2px solid var(--accent);
-  }
-  .diff-compare-tag {
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-light);
-    margin-bottom: 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .diff-compare-tag .dot {
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    background: var(--accent);
-    border-radius: 50%;
-  }
-  .diff-compare-title {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 1rem;
-    line-height: 1.45;
-  }
-  .diff-compare-desc {
-    font-size: 0.85rem;
-    color: var(--ink-mid);
-    line-height: 2;
-  }
-  .diff-compare-note {
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.8rem;
-    color: var(--ink-light);
-    line-height: 1.85;
-  }
-
-  .diff-result {
-    margin: 2.5rem 0;
-    padding: 2rem 2.5rem;
-    border-left: 2px solid var(--accent);
-    background: rgba(139,111,71,0.04);
-  }
-  .diff-result-label {
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
-  }
-  .diff-result p {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    font-weight: 500;
-    line-height: 1.75;
-    color: var(--ink);
-  }
-
-  .diff-quote {
-    border-left: 2px solid var(--accent);
-    padding: 1.5rem 2rem;
-    margin: 2.5rem 0;
-  }
-  .diff-quote p {
-    font-family: var(--serif);
-    font-size: 1.25rem;
-    font-style: italic;
-    line-height: 1.7;
-    color: var(--ink);
-  }
-  .diff-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 2.5rem;
-  }
-  .diff-pill {
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    border: 1px solid var(--accent-light);
-    padding: 0.4rem 1.1rem;
-    border-radius: 999px;
-  }
-
-  .plans-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 3rem;
-  }
-  .plan-card {
-    background: var(--paper);
-    padding: 2.5rem 2rem;
-    transition: background 0.2s;
-    position: relative;
-  }
-  .plan-card:hover { background: var(--paper-warm); }
-  .plan-card.featured::after {
-    content: 'おすすめ';
-    position: absolute;
-    top: 1.25rem;
-    right: 1.25rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    border: 1px solid var(--accent-light);
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-  }
-  .plan-name {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-  .plan-price {
-    font-family: var(--serif);
-    font-size: 2rem;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 0.25rem;
-  }
-  .plan-period {
-    font-size: 0.75rem;
-    color: var(--ink-light);
-    margin-bottom: 1.25rem;
-  }
-  .plan-desc {
-    font-size: 0.85rem;
-    color: var(--ink-mid);
-    line-height: 1.85;
-  }
-
-  .profile-section { display: flex; gap: 5rem; align-items: flex-start; }
-  .profile-photo {
-    flex-shrink: 0;
-    width: 200px;
-    height: 240px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .profile-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-  }
-  .profile-name {
-    font-family: var(--serif);
-    font-size: 1.6rem;
-    font-weight: 500;
-    margin-bottom: 0.35rem;
-  }
-  .profile-role {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-  }
-  .profile-body {
-    font-size: 0.9rem;
-    color: var(--ink-mid);
-    line-height: 2;
-    margin-bottom: 1.5rem;
-  }
-  .profile-belief {
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-    font-family: var(--serif);
-    font-size: 1.05rem;
-    font-style: italic;
-    line-height: 1.7;
-    color: var(--ink);
-  }
-
-  .cta-section {
-    text-align: center;
-    padding: 8rem 4rem;
-    max-width: 100%;
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .cta-inner { max-width: 560px; margin: 0 auto; }
-  .cta-section h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 500;
-    color: var(--paper);
-    margin-bottom: 1.25rem;
-  }
-  .cta-section p {
-    font-size: 0.9rem;
-    color: rgba(245,242,237,0.6);
-    margin-bottom: 3rem;
-    line-height: 2;
-  }
-  .cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.1rem 3rem;
-    border: 1px solid rgba(245,242,237,0.3);
-    color: var(--paper);
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-decoration: none;
-    transition: background 0.3s, border-color 0.3s;
-  }
-  .cta-btn:hover {
-    background: rgba(245,242,237,0.08);
-    border-color: rgba(245,242,237,0.6);
-  }
-
-  footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: 2rem 4rem;
-    background: var(--ink);
-    border-top: 1px solid rgba(245,242,237,0.1);
-  }
-  footer p {
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    color: rgba(245,242,237,0.35);
-  }
-  .footer-links {
-    display: flex;
-    gap: 2rem;
-  }
-  .footer-links a {
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    color: rgba(245,242,237,0.35);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer-links a:hover { color: rgba(245,242,237,0.75); }
-
-  .fade-in {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-width: 768px) {
-    nav { padding: 1.25rem 1.5rem; }
-    .nav-links { display: none; }
-    section { padding: 5rem 1.5rem; }
-    .hero {
-      min-height: auto;
-      align-items: flex-start;
-      padding: 8.5rem 1.5rem 5rem;
-    }
-    .hero-title { font-size: 2.8rem; }
-    .scroll-hint { display: none; }
-    .persona-grid { grid-template-columns: 1fr; }
-    .diff-compare { grid-template-columns: 1fr; }
-    .plans-grid { grid-template-columns: 1fr; }
-    .profile-section { flex-direction: column; gap: 2rem; }
-    .divider { margin: 0 1.5rem; }
-    .diff-section { padding: 5rem 1.5rem; }
-    .cta-section { padding: 6rem 1.5rem; }
-    footer { padding: 1.5rem; }
-  }
-
-  .scope-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin: 3rem 0;
-  }
-  .scope-col {
-    background: var(--paper);
-    padding: 2.25rem 2rem;
-  }
-  .scope-tag {
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .scope-tag .dot {
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    background: var(--accent);
-    border-radius: 50%;
-  }
-  .scope-title {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 1rem;
-    line-height: 1.45;
-  }
-  .scope-desc {
-    font-size: 0.85rem;
-    color: var(--ink-mid);
-    line-height: 2;
-  }
-  .diff-sub {
-    font-family: var(--serif);
-    font-size: 1.35rem;
-    font-weight: 500;
-    line-height: 1.6;
-    color: var(--ink);
-    margin: 3rem 0 1.5rem;
-  }
-  .philosophy { margin-top: 3.5rem; }
-  .philosophy-block {
-    padding: 2rem 0;
-    border-top: 1px solid var(--border);
-  }
-  .philosophy-block:last-child { border-bottom: 1px solid var(--border); }
-  .philosophy-block h4 {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-weight: 500;
-    line-height: 1.55;
-    margin-bottom: 0.9rem;
-    color: var(--ink);
-  }
-  .philosophy-block p {
-    font-size: 0.88rem;
-    color: var(--ink-mid);
-    line-height: 2;
-  }
-  .philosophy-block p + p { margin-top: 0.9rem; }
-  .profile-block { margin-bottom: 3rem; }
-  @media (max-width: 768px) {
-    .scope-grid { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">本文へ移動</a>
 
-<nav>
-  <a href="#" class="nav-logo">
-    <svg class="nav-logo-mark" viewBox="0 0 100 100" aria-hidden="true">
-      <path d="M 78.19 30.99 A 34 34 0 1 0 78.19 69.01" fill="none" stroke="#1a1814" stroke-width="9" stroke-linecap="round"/>
-      <path d="M 76.41 38.26 A 21 21 0 1 0 76.41 61.74" fill="none" stroke="#8b6f47" stroke-width="9" stroke-linecap="round"/>
-    </svg>
-    COWALK
-  </a>
-  <ul class="nav-links">
-    <li><a href="#who">こんな方へ</a></li>
-    <li><a href="#how">向き合いのプロセス</a></li>
-    <li><a href="#feature">COWALKの特徴</a></li>
-    <li><a href="#plans">プラン</a></li>
-    <li><a href="#profile">私について</a></li>
-    <li><a href="https://forms.gle/hUKG42wgo8MBAnYDA" target="_blank" rel="noopener noreferrer">お問い合わせ</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-line-deco"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">COWALK</p>
-    <h1 class="hero-title">
-      葛藤と向き合い、<br><em>人生を動かす</em>
-    </h1>
-    <p class="hero-sub">
-      理想があるからこそ、現状への違和感が生まれる。<br>
-      本当の理想に向かうには、自分の葛藤に向き合えるか——<br>
-      向き合いたい強さがある人の、伴走者になる。
-    </p>
-    <a href="https://forms.gle/eUHg9wujpLWYsKAs9" target="_blank" rel="noopener noreferrer" class="hero-cta">
-      初回セッションを申し込む
-      <span class="hero-cta-arrow">&rarr;</span>
-    </a>
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="#top"><img src="assets/img/logo.svg" alt="COWALK" width="440" height="256"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-label">メニュー</span></button>
+    <nav class="nav" id="nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#about">COWALKについて</a></li>
+        <li><a href="#session">セッションの流れ</a></li>
+        <li><a href="#profile">伴走する人</a></li>
+        <li><a href="#price">料金・利用方法</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+      <a class="button" href="https://forms.gle/eUHg9wujpLWYsKAs9" target="_blank" rel="noopener noreferrer">初回セッションに申し込む</a>
+    </nav>
   </div>
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
-  </div>
-</div>
+</header>
 
-<hr class="divider">
+<main id="main">
 
-<!-- WHO -->
-<section id="who" class="who-section">
-  <div class="section-inner fade-in">
-    <p class="section-label">こんな方へ</p>
-    <h2>葛藤は、理想を持っている<br>人にしか生まれない。</h2>
-    <p class="who-lead">
-      「悩んでいる」のではなく、「葛藤している」——<br>
-      それは、あなたの中に理想があるということです。
-    </p>
-    <div class="who-quote">
-      <p>理想に生きようとしているからこそ、<br>現状への違和感が生まれる。</p>
+  <!-- 1. ファーストビュー -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <h1>自分は、<wbr>どう生きたいか。</h1>
+      <p class="hero-sub">葛藤と向き合い、<wbr>自分らしい生き方を<wbr>探求する。<br>その歩みに、<wbr>共に向き合う伴走者。</p>
+      <a class="button button-large" href="https://forms.gle/eUHg9wujpLWYsKAs9" target="_blank" rel="noopener noreferrer">初回セッションに申し込む</a>
+      <p class="note">サービスリリースキャンペーンとして、<wbr>現在は初回セッション無料</p>
     </div>
-  </div>
-  <div class="persona-grid fade-in">
-    <div class="persona-card">
-      <span class="persona-num">01</span>
-      <p class="persona-text">活躍しているのに、このままでいいのか——という感覚が抜けない</p>
-    </div>
-    <div class="persona-card">
-      <span class="persona-num">02</span>
-      <p class="persona-text">転職したい。でも、何に向かえばいいのかがわからない</p>
-    </div>
-    <div class="persona-card">
-      <span class="persona-num">03</span>
-      <p class="persona-text">もっとやりたいことがある気がする。<br>でも、それが何かがわからない</p>
-    </div>
-  </div>
-</section>
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/img/hero-sp.webp" width="770" height="770">
+      <img class="hero-photo" src="assets/img/hero.webp" alt="朝の海辺を並んで歩き出す二人の後ろ姿" width="1536" height="1024" fetchpriority="high">
+    </picture>
+  </section>
 
-<hr class="divider">
+  <!-- 2. こんなテーマで -->
+  <section class="section themes" id="themes">
+    <div class="inner">
+      <div class="themes-head">
+        <h2>こんなテーマで<br>ご相談いただけます</h2>
+        <p>COWALKは、特定の悩みに限らず、<br>「自分の生き方に関わる葛藤」なら、どんなテーマでもご相談いただけます。</p>
+      </div>
+      <ul class="theme-list">
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="3"/><path d="M18 15v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M7 25h14M27 25h14M21 22h6v6h-6z"/></svg>
+          <div><h3>キャリア・働き方</h3><p>このままでいいのか、次の一歩を考えたい。</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24v-3a5 5 0 0 1 5-5h26M32 9l7 7-7 7M40 25v3a5 5 0 0 1-5 5H9M16 26l-7 7 7 7"/></svg>
+          <div><h3>転職・<wbr>キャリアチェンジ</h3><p>今の環境を変えるか、新しい道に進むか迷っている。</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="11" width="28" height="20" rx="2"/><path d="M5 37h38M20 37l1-2h6l1 2"/></svg>
+          <div><h3>独立・起業</h3><p>やりたいことがあるが、踏み出す前に整理したい。</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="6"/><circle cx="10" cy="19" r="4"/><circle cx="38" cy="19" r="4"/><path d="M14 39v-6a10 10 0 0 1 20 0v6M4 37v-4a6 6 0 0 1 8-5.6M44 37v-4a6 6 0 0 0-8-5.6"/></svg>
+          <div><h3>ライフイベント</h3><p>結婚、出産、家族との関係など、人生の転機と向き合っている。</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40 18 20l5 7 4-6 16 19zM27 21V8M27 8h9l-2.5 3.5L36 15h-9"/></svg>
+          <div><h3>価値観・生き方</h3><p>なんとなく感じる違和感を、大切にしたい。</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-<!-- HOW -->
-<section id="how" class="how-section">
-  <div class="section-inner fade-in">
-    <p class="section-label">向き合いのプロセス</p>
-    <h2>葛藤が、<br>推進力に変わる</h2>
-  </div>
-  <div class="step-list fade-in">
-    <div class="step">
-      <span class="step-num">STEP 01</span>
-      <div class="step-body">
-        <h4>葛藤と正面から向き合う</h4>
-        <p>今のモヤモヤをフラットに吐き出す。うまく整理できていなくて大丈夫。</p>
+  <!-- 3. 葛藤 -->
+  <section class="section conflict" id="conflict">
+    <div class="inner">
+      <h2>葛藤は、<wbr>理想を持っている<wbr>人にしか<wbr>生まれない。</h2>
+      <div class="conflict-body">
+        <p>「悩んでいる」のではなく、「葛藤している」。<br>それは、自分の中に、まだ大切にしたい理想があるということです。</p>
+        <p>今の状態が、不幸なわけではない。それでもふと、このままでいいのかと感じる。その違和感は、自分の中の大切な声かもしれません。</p>
+        <p class="conflict-key">答えを急がなくていい。<br>でも、自分の人生からは逃げない。</p>
+        <p>COWALKは、そんな想いに寄り添いながら、これからの生き方を一緒に探求していく場です。</p>
       </div>
     </div>
-    <div class="step">
-      <span class="step-num">STEP 02</span>
-      <div class="step-body">
-        <h4>自己理解を深め、再認識する</h4>
-        <p>人生の歩みをひもとき、価値観・強みを言語化。本人が気づいていなかった自分らしさの輪郭を描き出す。</p>
-      </div>
-    </div>
-    <div class="step">
-      <span class="step-num">STEP 03</span>
-      <div class="step-body">
-        <h4>無自覚だったパターンや願いに、言葉が与えられる</h4>
-        <p>理想は、もともと本人の内側にある。ただ、それを自分だけで見つけ、言葉にするのは難しい。対話を重ねる中で、無自覚だったパターンや願いに少しずつ言葉が与えられていく。「そうそう、それです」——その瞬間の積み重ねが、理想の輪郭を描き出していく。</p>
-      </div>
-    </div>
-    <div class="step">
-      <span class="step-num">STEP 04</span>
-      <div class="step-body">
-        <h4>葛藤が推進力に変わる</h4>
-        <p>理想の輪郭がはっきりし、それが紛れもなく自分のものだという確信が強くなるほど、次に進むべき道も定まっていく。葛藤はもはや重荷ではなく、理想に向かうためのエネルギーに変わっていく。</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <svg class="conflict-arc" viewBox="380 138 440 158" aria-hidden="true"><path d="M390 285C470 105 730 105 810 285"/><path d="M465 285C520 165 680 165 735 285"/></svg>
+  </section>
 
-<!-- FEATURE -->
-<div class="diff-section" id="feature">
-  <div class="diff-inner fade-in">
-    <p class="section-label">COWALKの特徴</p>
-    <h2>理想には、<br>自分だけの確信がいる</h2>
-
-    <p class="diff-body">
-      「こうなりたい」は、意外と簡単に出てくる。
-    </p>
-    <p class="diff-body">
-      でも、それを本気で選び取り、進み続けられるかどうかを分けるのは、理由の正しさではなく、<strong>「これは紛れもなく自分のものだ」と腹の底から思える確信</strong>があるかどうか。
-    </p>
-
-    <div class="diff-quote">
-      <p>確信のない理想は、揺らぐ。<br>確信のある理想は、走らせる。</p>
-    </div>
-
-    <p class="diff-sub">その確信は、時間をさかのぼった先にある</p>
-    <p class="diff-body">
-      いまあなたが抱えている葛藤は、突然生まれたものではないはず。これまでの歩み——幼少期、家族、選んできたこと、諦めてきたこと、うまくいかなかったこと——その全部が積み重なって、いまの違和感を形づくっている。
-    </p>
-    <p class="diff-body">
-      だから、現在だけを見つめても、未来だけを描いても、確信にはたどり着けない。自分でも気づいていなかったパターンや願いに光を当てていくこと——それこそが、理想の解像度と確信を同時に引き上げていく。
-    </p>
-
-    <p class="diff-sub">COWALKが扱う、領域の広さと深さ</p>
-    <p class="diff-body">
-      いまの葛藤を入り口に、それをつくってきた自分のこれまでを深く扱う。そこを通った先に見出す理想だからこそ、納得感がまったく違う。
-    </p>
-
-    <div class="scope-grid">
-      <div class="scope-col">
-        <p class="scope-tag"><span class="dot"></span>時間軸の広さ</p>
-        <p class="scope-title">現在 &rarr; これまで &rarr;<br>これから</p>
-        <p class="scope-desc">
-          いまの葛藤、それを形づくってきた人生の歩み、そしてこれから向かう理想。その全部を一続きのものとして扱います。
-        </p>
-      </div>
-      <div class="scope-col">
-        <p class="scope-tag"><span class="dot"></span>向き合いの深さ</p>
-        <p class="scope-title">整理された言葉の、<br>その奥まで</p>
-        <p class="scope-desc">
-          すでに言語化できていることだけでなく、まだ言葉になっていない感情や葛藤にまで踏み込みます。
-        </p>
+  <!-- 4. ABOUT -->
+  <section class="about" id="about">
+    <div class="about-top">
+      <img class="about-photo" src="assets/img/sea-morning.webp" alt="" width="1536" height="1024" loading="lazy">
+      <div class="inner">
+        <div class="about-copy">
+          <h2>COWALKについて</h2>
+          <p>決めたゴールへ引っ張るサービスでも、ただ話を聞いて気持ちを受け止めるだけのサービスでもありません。</p>
+          <p>これまでの歩みを振り返り、今の自分が抱えている葛藤や違和感と向き合う。その背景にある価値観や、自分が本当に大切にしたいことを探っていく。</p>
+          <p>過去から現在、そして未来へ。自分の生き方の軸を理解し、これからの方向性を一緒に考えていきます。</p>
+        </div>
       </div>
     </div>
 
-    <div class="diff-result">
-      <p class="diff-result-label">Result</p>
-      <p>自分の特性と本質的なwillを体系的に理解した人間は、<br>自分の中に課題を見つけ、前へ進める。</p>
-    </div>
-
-    <div class="diff-quote">
-      <p>「そう、それが言いたかったんです」——<br>この瞬間が、セッションの中で<br>生み出されていく。</p>
-    </div>
-
-  </div>
-</div>
-
-<hr class="divider">
-
-<!-- PLANS -->
-<section id="plans">
-  <div class="section-inner fade-in">
-    <p class="section-label">プラン</p>
-    <h2>あなたの状態に<br>合わせて</h2>
-  </div>
-  <div class="plans-grid fade-in">
-    <div class="plan-card">
-      <p class="plan-name">初回セッション</p>
-      <p class="plan-price">&yen;8,000</p>
-      <p class="plan-period">1回 / 60〜90分</p>
-      <p class="plan-desc">まず一度話してみたい方へ。本質的な悩みを整理し、課題の方向性が見えている状態を目指します。</p>
-    </div>
-    <div class="plan-card featured">
-      <p class="plan-name">葛藤に向き合うプラン</p>
-      <p class="plan-price">&yen;250,000</p>
-      <p class="plan-period">3〜4回</p>
-      <p class="plan-desc">自己理解を主軸とした向き合いを通じて、本質的な悩みと自分の理想に向き合い、前に進める状態へ。</p>
-    </div>
-    <div class="plan-card">
-      <p class="plan-name">キャリア軸プラン</p>
-      <p class="plan-price">&yen;250,000</p>
-      <p class="plan-period">4回</p>
-      <p class="plan-desc">自分の人生としての現時点の理想に向き合い、キャリア軸まで整理しきる。納得感を持って動ける状態へ。</p>
-    </div>
-    <div class="plan-card">
-      <p class="plan-name">単発セッション</p>
-      <p class="plan-price">&yen;20,000</p>
-      <p class="plan-period">1回 / 60〜90分</p>
-      <p class="plan-desc">テーマを持ち込み、1回ごとに深掘りしたい方へ。</p>
-    </div>
-  </div>
-  <p class="plan-period fade-in" style="margin-top:1.5rem">※ クライアントの状況・ニーズに応じてカスタマイズも可能です。</p>
-</section>
-
-<hr class="divider">
-
-<!-- PROFILE -->
-<section id="profile">
-  <div class="section-inner fade-in" style="max-width: 100%">
-    <p class="section-label">私について</p>
-    <div class="profile-section profile-block">
-      <div class="profile-photo">
-        <img src="profile.jpg" alt="川口遼">
-      </div>
-      <div>
-        <p class="profile-name">川口 遼</p>
-        <p class="profile-role">COWALK / 対人支援・キャリアコーチング</p>
-        <p class="profile-body">
-          レバレジーズ株式会社にてファーストキャリアをスタート。レバテック事業部で法人営業・チームリーダーを経験し、全社ベストセールスにノミネート。その後、日本のキャリアコーチングのパイオニアであるポジウィル株式会社に創業期よりジョイン。3,000名以上のキャリア支援に携わり、10名以上の組織のマネージャーも経験。現在は教育系スタートアップにてキャリア領域の新規事業開発に従事。
-        </p>
-      </div>
-    </div>
-
-    <div class="section-inner philosophy">
-      <p class="section-label">私の考え・哲学</p>
-
-      <div class="philosophy-block">
-        <h4>キャリアコーチングという市場が、<br>まだ存在しなかった頃から</h4>
-        <p>パイオニアであるポジウィルに創業期からジョインし、目の前の人と向き合いながら、事業と市場そのものをつくってきました。コロナ明け以降、「本当に自分はどう生きたいのか」と悩む人が急速に増えていた時期。だからこそ、とにかく顧客と向き合い続けました。</p>
+    <div class="inner">
+      <div class="values">
+        <h3>COWALKが<br>大切にしていること</h3>
+        <ul>
+          <li><h4>共に向き合う</h4><p>一人で抱えず、対話を通して葛藤と丁寧に向き合う。</p></li>
+          <li><h4>自分の核を見つける</h4><p>これまでの経験や価値観から、自分らしい生き方の軸を探る。</p></li>
+          <li><h4>自分で選び、歩いていく</h4><p>答えを押し付けず、自分の意志で選ぶことを大切にする。</p></li>
+        </ul>
       </div>
 
-      <div class="philosophy-block">
-        <h4>毎日6人。初めましての人の悩みから、<br>その人の深い人生まで。</h4>
-        <p>転職のキャリアアドバイザーとは違い、初対面の相手の悩みから、その人の人生の深いところまで向き合い続ける。その中で見えてきたのは、本当に大事なのは<strong>悩みの奥にある、本当の葛藤に向き合えるか</strong>だということでした。</p>
-        <p>人生を本質的に変えるような変化は、自分の強い理想・欲求に気づくことから始まる。そしてそれは、ドロっとした自分の本音の感情・葛藤に向き合うことで見出せることが多い。</p>
-        <p>ただ、それに向き合うことは簡単なことではないからこそ、同じ方向を向きながら、ぐっと深くまで入り込んでくれる存在がいること——大きな役割を果たすと思っています。</p>
+      <div class="approach">
+        <h3>対話の進め方</h3>
+        <div>
+          <p>サビカスのナラティブアプローチとキャリアカウンセリングの理論をベースに、まだ言葉にできていないパターンや願いを、一緒に捉えていきます。</p>
+          <p>問いを返すだけでなく、支援者としての仮説もお伝えしながら対話します。</p>
+        </div>
       </div>
 
-      <div class="philosophy-block">
-        <h4>「COWALK」という名前に込めた思い</h4>
-        <p>人生には、良い時もあれば悪い時もある。</p>
-        <p>それでも目の前の葛藤に向き合い、本当の自分の理想に気づいて走り出す。その連続が、小さく、そして大きく、自分の人生を彩っていく。</p>
-        <p>だからこそ、必要なタイミングで必要な向き合いを、共にする。そんな存在でありたいという想いを、CO（共に）WALK（あるく）という名前に込めました。</p>
-        <p>ロゴの二重の弧も、隣り合いながら共に歩んでいく、この関係性をそのまま形にしています。</p>
+      <div class="difference">
+        <div class="difference-copy">
+          <h3>カウンセリングや<br>コーチングとの違い</h3>
+          <p>COWALKは、カウンセリングやコーチングと重なる部分もありながら、「向き合うテーマ」と「時間軸」に特徴がある対話の場です。</p>
+          <p class="note">それぞれの領域は一般的な傾向を示したもので、厳密な定義や優劣を示すものではありません。</p>
+          <p class="note">COWALKは、医療行為や心理的な問題の治療を目的としたサービスではありません。</p>
+        </div>
+        <figure class="map" aria-label="縦軸を目の前の困りごとからどう生きたいか、横軸をこれまで・今からこれからとした、COWALK、コーチング、カウンセリングの位置づけの図">
+          <p class="axis axis-top"><b>どう生きたいか</b><span>価値観・自分らしさ・生き方の軸</span></p>
+          <p class="axis axis-left"><b>これまで・<br class="sp">今</b><span>過去の経験、<br>現在の状況</span></p>
+          <div class="field">
+            <svg class="axes" aria-hidden="true"><line x1="0" y1="50%" x2="100%" y2="50%"/><line x1="50%" y1="0" x2="50%" y2="100%"/></svg>
+            <i class="tip tip-t"></i><i class="tip tip-r"></i><i class="tip tip-b"></i><i class="tip tip-l"></i>
+            <div class="area area-counseling"><b>カウンセリング</b><span>今の困りごとや心の状態に<br>向き合い、過去の経験を<br>たどる傾向</span></div>
+            <div class="area area-coaching"><b>コーチング</b><span>ありたい姿を描き、<br>これからの目標や行動を<br>考える傾向</span></div>
+            <div class="area area-cowalk"><img src="assets/img/logo.svg" alt="COWALK" width="440" height="256"><span>過去から現在、そして未来へ。<br>自分の生き方をつなぎ、探求していく</span></div>
+          </div>
+          <p class="axis axis-right"><b>これから</b><span>未来の選択、行動</span></p>
+          <p class="axis axis-bottom"><b>目の前の困りごと</b><span>心の状態・不安・ストレスなど</span></p>
+          <dl class="map-list">
+            <div class="is-cowalk"><dt>COWALK</dt><dd>過去から現在、そして未来へ。自分の生き方をつなぎ、探求していく</dd></div>
+            <div class="is-coaching"><dt>コーチング</dt><dd>ありたい姿を描き、これからの目標や行動を考える傾向</dd></div>
+            <div class="is-counseling"><dt>カウンセリング</dt><dd>今の困りごとや心の状態に向き合い、過去の経験をたどる傾向</dd></div>
+          </dl>
+        </figure>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CTA -->
-<div class="cta-section" id="contact">
-  <div class="cta-inner fade-in">
-    <h2>気になったら、<br><em style="font-style:italic;">まず一度話してみてください。</em></h2>
-    <p>初回セッション&yen;8,000から。<br>うまく整理できていなくても大丈夫です。</p>
-    <a href="https://forms.gle/eUHg9wujpLWYsKAs9" target="_blank" rel="noopener noreferrer" class="cta-btn">
-      申し込む &rarr;
-    </a>
-  </div>
-</div>
+  <!-- 5〜9は次の段階で実装する -->
+  <section class="section todo" id="session"><div class="inner"><h2>セッションの流れ</h2><p>次の段階で実装します。</p></div></section>
+  <section class="section todo" id="profile"><div class="inner"><h2>伴走する人について</h2><p>次の段階で実装します。</p></div></section>
+  <section class="section todo" id="price"><div class="inner"><h2>料金・利用方法</h2><p>次の段階で実装します。</p></div></section>
+  <section class="section todo" id="faq"><div class="inner"><h2>よくある質問</h2><p>次の段階で実装します。</p></div></section>
+</main>
 
-<footer>
-  <p>&copy; COWALK</p>
-  <div class="footer-links">
-    <a href="https://forms.gle/hUKG42wgo8MBAnYDA" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
-    <a href="privacy.html">プライバシーポリシー</a>
+<footer class="footer">
+  <div class="inner">
+    <img src="assets/img/logo.svg" alt="COWALK" width="440" height="256">
+    <ul>
+      <li><a href="https://forms.gle/hUKG42wgo8MBAnYDA" target="_blank" rel="noopener noreferrer">お問い合わせ</a></li>
+      <li><a href="privacy.html">プライバシーポリシー</a></li>
+    </ul>
+    <small>© COWALK</small>
   </div>
 </footer>
-
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
-
 </body>
 </html>
