@@ -100,7 +100,6 @@ h3, h4 { font-weight: 500; line-height: 1.6; }
 .tip-b { left: calc(50% - 4px); bottom: 1px; rotate: 135deg; } .tip-l { left: 1px; top: calc(50% - 4px); rotate: 225deg; }
 .area { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; text-align: center; line-height: 1.6; }
 .area b { font-size: 16px; }
-.area .map-br { display: none; }
 .area span { font-size: 12.5px; letter-spacing: 0; }
 /* 縦軸：上=どう生きたいか　横軸：右=これから */
 .area-cowalk { left: 13%; top: 27%; width: 74%; height: 37%; background: rgb(220 201 182 / .86); }
@@ -281,7 +280,6 @@ ol { margin: 0; padding: 0; list-style: none; }
   .tip-l { left: 6px; } .tip-r { right: 6px; }
   .area span { display: none; }
   .area b { font-size: 15px; }
-  .area .map-br { display: inline; }
   .area-cowalk { left: 23.5%; width: 53%; top: 28%; height: 36%; }
   .area-cowalk img { width: 96px; margin: 0; }
   .area-coaching { left: 53%; width: 42%; top: 4%; height: 33%; }
